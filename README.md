@@ -43,7 +43,7 @@ Achten Sie auf die Datei `.htaccess`. Sie beginnt mit einem Punkt und wird desha
 
 Verbinden Sie im IONOS-Konto die Domain `ganswindt-etikettiersysteme.de` mit dem neuen Ordner: [Anleitung von IONOS](https://www.ionos.de/hilfe/domains/mit-webspace-verbinden/domain-mit-einem-webspace-verzeichnis-verbinden/). Sie ändern nur das Ziel der Website. Die Einstellungen für E-Mail bleiben, wie sie sind.
 
-Möchten Sie zurück, verbinden Sie die Domain wieder mit dem alten Ordner.
+Hängt die Domain noch an einer Anwendung, die IONOS verwaltet, muss diese Verbindung vorher getrennt werden. Löschen Sie die alte Website erst, wenn die neue einige Wochen läuft. So können Sie die Domain jederzeit wieder mit der alten verbinden.
 
 ### 4. Weiterlaufen: prüfen und online lassen
 
