@@ -1,0 +1,2215 @@
+/**
+ * Gestaltung der Website von Ganswindt Etikettiersysteme.
+ *
+ * Aufbau: Schrift und Farben, Grundlagen, dann jede Seite von oben nach unten,
+ * am Ende die Anpassungen für schmale Fenster, wenig Bewegung und Browser ohne JavaScript.
+ */
+
+/* ---------- Schrift ---------- */
+
+/* Archivo von Omnibus-Type, SIL Open Font License 1.1. Liegt auf dem eigenen Server. */
+@font-face {
+  font-family: Archivo;
+  src: url("../schrift/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* Arial mit den Maßen von Archivo, damit beim Laden der Schrift nichts springt */
+@font-face {
+  font-family: "Archivo Ersatz";
+  src: local("Arial"), local("Liberation Sans");
+  size-adjust: 99%;
+  ascent-override: 88.7%;
+  descent-override: 21.2%;
+  line-gap-override: 0%;
+}
+
+/* ---------- Farben und Maße ---------- */
+
+:root {
+  --tinte: #0b1d33; /* Text, Knöpfe, kräftige Linien */
+  --blau: #0a5a96; /* Verweise unter der Maus, Maßlinien */
+  --grau: #54667a; /* Nebentexte */
+  --linie: #d5dee6; /* feine Linien */
+  --eis: #eff4f7; /* helle Flächen */
+  --rand: clamp(20px, 5vw, 104px); /* Seitenrand */
+  --luft: clamp(84px, 14vh, 176px); /* Abstand zwischen Abschnitten */
+  --kopf: 84px; /* Höhe der Kopfzeile */
+}
+
+/* ---------- Grundlagen ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--tinte);
+  font-family: Archivo, "Archivo Ersatz", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(17px, 0.36vw + 12.6px, 20px);
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  overflow-x: clip;
+}
+
+img,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure,
+fieldset,
+table {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+address {
+  font-style: normal;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+  border-radius: 0;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.026em;
+  line-height: 1.03;
+  hyphens: manual;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 116px);
+  letter-spacing: -0.034em;
+  line-height: 0.99;
+}
+
+h2 {
+  font-size: clamp(32px, 3.85vw, 74px);
+}
+
+h3 {
+  font-size: clamp(28px, 2.7vw, 50px);
+}
+
+.lead {
+  font-size: clamp(20px, 1.52vw, 28px);
+  line-height: 1.42;
+  letter-spacing: -0.006em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.zusammen {
+  white-space: nowrap;
+}
+
+main {
+  outline: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blau);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* Sprungverweis für Tastatur und Vorleseprogramme */
+.sprung {
+  position: fixed;
+  left: 12px;
+  top: -90px;
+  z-index: 99;
+  background: var(--tinte);
+  color: #fff;
+  padding: 12px 18px;
+}
+
+.sprung:focus {
+  top: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Bausteine ---------- */
+
+.knopf {
+  display: inline-block;
+  background: var(--tinte);
+  color: #fff;
+  font-weight: 560;
+  line-height: 1.1;
+  text-decoration: none;
+  padding: 1.02em 1.55em 0.98em;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.knopf:hover {
+  background: var(--blau);
+}
+
+.knopf.klein {
+  padding: 0.8em 1.25em 0.76em;
+  font-size: 16px;
+}
+
+.textlink,
+.weiter {
+  font-weight: 560;
+  text-decoration: underline;
+  text-decoration-color: #a9bccb;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.36em;
+  transition:
+    text-decoration-color 0.2s,
+    color 0.2s;
+}
+
+.textlink:hover,
+a:hover > .bereich-text .weiter {
+  color: var(--blau);
+  text-decoration-color: currentColor;
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 30px;
+}
+
+.spalten {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 1.7vw, 32px);
+}
+
+figcaption {
+  color: var(--grau);
+  font-size: 0.86em;
+  line-height: 1.4;
+  padding-top: 14px;
+}
+
+.daten {
+  border-top: 1px solid var(--tinte);
+}
+
+.daten div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 0.72em 0 0.68em;
+  border-bottom: 1px solid var(--linie);
+  line-height: 1.4;
+}
+
+.daten dt {
+  color: var(--grau);
+}
+
+.daten dd {
+  font-weight: 560;
+  font-feature-settings: "tnum";
+}
+
+/* Leiste mit Schritten unter dem 3D-Film und neben dem Video. Der Balken folgt --fortschritt (0 bis 1). */
+.schritte button {
+  display: block;
+  width: 100%;
+  border-top: 3px solid var(--linie);
+  position: relative;
+  color: var(--grau);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.schritte button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -3px;
+  height: 3px;
+  background: var(--tinte);
+  transform: scaleX(var(--fortschritt, 0));
+  transform-origin: 0 50%;
+}
+
+.schritte button:hover,
+.schritte [aria-current] {
+  color: var(--tinte);
+}
+
+/* ---------- Kopfzeile und Menü ---------- */
+.kopf {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  background: #fff;
+  transition: box-shadow 0.25s;
+}
+
+.kopf-in {
+  height: var(--kopf);
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 44px);
+  padding: 0 var(--rand);
+  transition: height 0.3s;
+}
+
+.kopf.kompakt {
+  box-shadow: 0 1px 0 var(--linie);
+}
+
+.kopf.kompakt .kopf-in {
+  height: 66px;
+}
+
+.logo {
+  flex: none;
+  display: block;
+  margin-right: auto;
+}
+
+.logo img {
+  width: 172px;
+  transition: width 0.3s;
+}
+
+.kopf.kompakt .logo img {
+  width: 140px;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(18px, 2.2vw, 40px);
+  font-size: 16.5px;
+  font-weight: 500;
+}
+
+.nav a {
+  text-decoration: none;
+  padding: 9px 0 7px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  border-color: #b9c9d6;
+}
+
+.nav a[aria-current] {
+  border-color: var(--tinte);
+}
+
+.kopf-tel {
+  font-size: 16.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  font-feature-settings: "tnum";
+}
+
+.kopf-tel:hover {
+  color: var(--blau);
+}
+
+.menue-knopf {
+  display: none;
+  font-weight: 560;
+  padding: 10px 0;
+}
+
+.menue {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: #fff;
+  padding: calc(var(--kopf) + 24px) var(--rand) 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: auto;
+}
+
+.menue nav a {
+  display: block;
+  font-size: clamp(26px, 7.9vw, 44px);
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+  text-decoration: none;
+  padding: 0.3em 0;
+  border-bottom: 1px solid var(--linie);
+}
+
+.menue p {
+  line-height: 1.8;
+}
+
+/* ---------- Start: Titelbild ---------- */
+.titelbild {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.titelbild h1 {
+  position: absolute;
+  z-index: 1;
+  left: var(--rand);
+  top: calc(var(--kopf) + 5.4svh);
+  font-size: min(6.05vw, 9.7svh);
+}
+
+.titelbild h1 span {
+  display: block;
+  white-space: nowrap;
+}
+
+.titelbild-foto {
+  position: absolute;
+  z-index: 2;
+  right: max(-12px, calc((100vw - 2000px) / 2));
+  bottom: 2.6svh;
+  height: min(55.5svh, 37.5vw);
+  aspect-ratio: 2400/1315;
+  transform-origin: 78% 62%;
+  will-change: transform;
+}
+
+.titelbild-foto img,
+.titelbild-foto canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.titelbild-foto canvas {
+  opacity: 0;
+}
+
+.titelbild-foto.bereit canvas {
+  opacity: 1;
+}
+
+.titelbild-foto.bereit img {
+  visibility: hidden;
+}
+
+.titelbild-text {
+  position: absolute;
+  z-index: 3;
+  left: var(--rand);
+  bottom: 7.4svh;
+  width: min(33vw, 460px);
+}
+
+.titelbild-text .lead {
+  margin-bottom: 1.15em;
+}
+
+/* ---------- Start: die zwei Bereiche ---------- */
+.bereiche {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--luft) var(--rand) 0;
+  column-gap: clamp(28px, 6vw, 120px);
+  background: linear-gradient(#fff 48%, #ecf1f5 84%, #fff);
+}
+
+.bereich {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  text-decoration: none;
+  row-gap: clamp(20px, 4vh, 48px);
+}
+
+.bereich-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.95em;
+}
+
+.bereich-text p {
+  max-width: 31em;
+}
+
+.bereich-text h2 {
+  font-size: clamp(32px, 3.55vw, 70px);
+  white-space: nowrap;
+}
+
+.bereich img {
+  width: 100%;
+  height: min(74svh, 56vw);
+  object-fit: contain;
+  object-position: 50% 100%;
+  mix-blend-mode: multiply;
+  margin-bottom: clamp(30px, 6vh, 72px);
+  transition: opacity 0.35s;
+}
+
+.bereich:last-child img {
+  height: min(77svh, 58vw);
+  align-self: end;
+}
+
+@media (hover: hover) {
+  .bereiche:has(.bereich:hover) .bereich:not(:hover) img {
+    opacity: 0.42;
+  }
+}
+
+/* ---------- Start: 3D-Film ---------- */
+.film {
+  position: relative;
+  height: 560vh;
+  height: 560svh;
+}
+
+.buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+}
+
+.buehne canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.film-texte {
+  position: absolute;
+  z-index: 2;
+  left: var(--rand);
+  top: max(17svh, 116px);
+  width: min(26.4vw, 470px);
+}
+
+.film-abschnitt {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity 0.22s,
+    transform 0.22s,
+    visibility 0s 0.22s;
+}
+
+.film-abschnitt.weg {
+  transform: translateY(-14px);
+}
+
+.film-abschnitt.an {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.4s 0.14s,
+    transform 0.5s 0.14s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s;
+}
+
+.film-abschnitt h2 {
+  font-size: clamp(32px, 3.3vw, 62px);
+}
+
+.film-abschnitt p {
+  margin-top: 0.95em;
+}
+
+.film-schritte {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1vw, 18px);
+  padding: 0 var(--rand);
+  background: #fff;
+  font-size: 16px;
+}
+
+.film-schritte button {
+  padding: 16px 0 18px;
+}
+
+.film-hinweis {
+  position: absolute;
+  z-index: 2;
+  right: var(--rand);
+  bottom: 72px;
+  font-size: 14px;
+  color: var(--grau);
+  background: #fff;
+  padding: 2px 8px;
+}
+
+/* ---------- Fotos mit Tiefe, „In der Praxis“ ---------- */
+.abschnitt-kopf {
+  row-gap: 18px;
+  padding: 0 var(--rand);
+  margin-bottom: clamp(34px, 6vh, 72px);
+  align-items: end;
+}
+
+.abschnitt-kopf h2 {
+  grid-column: 1/8;
+}
+
+.abschnitt-kopf .lead {
+  grid-column: 8/13;
+  padding-bottom: 0.18em;
+}
+
+.praxis {
+  padding: var(--luft) 0 0;
+}
+
+.tiefenfoto {
+  position: relative;
+  overflow: hidden;
+  background: var(--eis);
+}
+
+.tiefenfoto img,
+.tiefenfoto canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-breit .tiefenfoto {
+  height: min(94svh, 60vw);
+}
+
+.foto-breit .tiefenfoto img {
+  object-position: 50% 38%;
+}
+
+.foto-breit figcaption {
+  padding-left: var(--rand);
+  padding-right: var(--rand);
+}
+
+.foto-paar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 1.7vw, 32px);
+  padding: clamp(34px, 6vh, 72px) var(--rand) 0;
+}
+
+.foto-paar .tiefenfoto {
+  aspect-ratio: 1.5;
+}
+
+/* ---------- Start: ab Lager ---------- */
+.lagerteil {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 4vw, 80px);
+  align-items: center;
+  padding: var(--luft) var(--rand) 0;
+}
+
+.lagerteil-bild img {
+  width: 100%;
+}
+
+.lagerteil-text h2 {
+  margin-bottom: 0.42em;
+}
+
+.lagerteil-text .daten {
+  margin: 1.7em 0 1.6em;
+}
+
+/* ---------- Start: wir ---------- */
+.wir {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 1.7vw, 32px);
+  padding: var(--luft) var(--rand);
+}
+
+.wir-bild {
+  grid-column: 1/5;
+}
+
+.wir-bild img {
+  width: 100%;
+  max-width: 440px;
+}
+
+.wir-text {
+  grid-column: 6/13;
+  align-self: center;
+}
+
+.zitat {
+  font-size: clamp(24px, 2.55vw, 46px);
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  font-stretch: 106%;
+  font-weight: 480;
+}
+
+.wir-text p + p {
+  margin-top: 1.5em;
+  max-width: 36em;
+}
+
+/* ---------- Überschrift der Unterseiten ---------- */
+.seitenkopf {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--kopf) + clamp(36px, 7vh, 90px)) var(--rand) clamp(20px, 3vh, 40px);
+  align-items: start;
+  row-gap: 28px;
+}
+
+.seitenkopf h1 {
+  grid-column: 1/9;
+}
+
+.seitenkopf > div {
+  grid-column: 9/13;
+  padding-top: 0.5em;
+}
+
+.seitenkopf > div p + p {
+  margin-top: 1.1em;
+}
+
+.seitenkopf .zitat {
+  grid-column: 1/12;
+  padding-top: 0.7em;
+}
+
+/* ---------- Etikettiersysteme: Rundgang an den Maschinen entlang ---------- */
+.rundgang {
+  position: relative;
+  margin-top: -15svh;
+}
+
+.rundgang-buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.rundgang-band {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  min-width: 100vw;
+  padding: 0 var(--rand);
+  will-change: transform;
+  background: linear-gradient(#fff 50%, #e8eef3 82%, #fff);
+}
+
+.rundgang-band li {
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(280px, 28vw, 560px) auto;
+  column-gap: clamp(20px, 2.4vw, 48px);
+  align-items: end;
+  padding-bottom: clamp(30px, 8.4svh, 96px);
+  margin-right: clamp(50px, 7vw, 140px);
+}
+
+.rundgang-band li:last-child {
+  margin-right: 4vw;
+}
+
+.rundgang-band li > div {
+  align-self: start;
+  padding-top: calc(66px + 15svh);
+  transform: translateX(var(--versatz, 0));
+  will-change: transform;
+}
+
+.rundgang-band h2 {
+  font-size: clamp(28px, min(2.95vw, 5.4svh), 58px);
+}
+
+.rundgang-band p {
+  margin-top: 1.1em;
+  max-width: 22em;
+}
+
+.rundgang-band img {
+  height: calc(var(--hoehe) * 75svh);
+  width: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Etikettiersysteme: Flaschenanlage mit Video ---------- */
+.flaschen {
+  padding: var(--luft) var(--rand);
+  align-items: center;
+}
+
+.flaschen-text {
+  grid-column: 1/8;
+}
+
+.flaschen-text h2 {
+  margin-bottom: 0.7em;
+}
+
+.flaschen-text p {
+  max-width: 38em;
+}
+
+.flaschen-text p + p {
+  margin-top: 1.1em;
+}
+
+.flaschen-video {
+  grid-column: 9/13;
+  position: relative;
+}
+
+.flaschen-video video {
+  width: 100%;
+  aspect-ratio: 478/850;
+  object-fit: cover;
+  background: var(--eis);
+}
+
+.video-knopf {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: #fff;
+  padding: 10px 16px 9px;
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.1;
+  border-radius: 2px;
+}
+
+.video-knopf:hover {
+  color: var(--blau);
+}
+
+.video-schritte {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 6px clamp(14px, 1.6vw, 28px);
+  margin-top: clamp(28px, 5vh, 56px);
+  font-size: 16px;
+}
+
+.video-schritte button {
+  padding: 14px 0;
+}
+
+/* ---------- Etikettiersysteme: Vertrieb und Service ---------- */
+.vertrieb {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 5vw, 100px);
+  align-items: center;
+  padding-right: var(--rand);
+  border-top: 1px solid var(--linie);
+}
+
+.vertrieb img {
+  width: 100%;
+  height: min(100svh, 62vw);
+  object-fit: cover;
+  object-position: 30% 40%;
+}
+
+.vertrieb > div {
+  padding: clamp(40px, 8vh, 90px) 0;
+}
+
+.marken {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.9em 0 1.7em;
+  border-top: 1px solid var(--tinte);
+}
+
+.marken th {
+  font-size: clamp(28px, 2.7vw, 50px);
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.026em;
+  line-height: 1.1;
+  text-align: left;
+  padding: 0.42em 0.6em 0.38em 0;
+}
+
+.marken td {
+  text-align: right;
+  color: var(--grau);
+  vertical-align: middle;
+}
+
+.marken tr {
+  border-bottom: 1px solid var(--linie);
+}
+
+/* ---------- Sondermaschinenbau: Zeichnung, CAD-Modell, Maschine ---------- */
+
+/* --zeichnung und --cad sind die Grenzen zwischen den drei Bildern, von links gemessen. */
+.konstruktion {
+  position: relative;
+  height: 300vh;
+  height: 300svh;
+}
+
+.konstruktion-buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(24px, 4vw, 80px);
+  padding: var(--kopf) var(--rand) 0;
+  background: linear-gradient(#fff 52%, #ebf0f4 86%, #fff);
+}
+
+.konstruktion-text {
+  align-self: center;
+  padding-bottom: 4svh;
+}
+
+.konstruktion-text h1 {
+  font-size: clamp(34px, min(5.2vw, 9.4svh, 10vw - 7.5svh), 104px);
+  margin-bottom: 0.5em;
+}
+
+.konstruktion-text .lead {
+  max-width: 27em;
+}
+
+.konstruktion-text .lead + p {
+  margin-top: 1.3em;
+  max-width: 33em;
+}
+
+.konstruktion-bild {
+  position: relative;
+  height: calc(100svh - 66px);
+  max-height: none;
+  aspect-ratio: 1422/1900;
+  margin-right: clamp(0px, 2.4vw, 60px);
+  --zeichnung: 0%;
+  --cad: 0%;
+  touch-action: pan-y;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+}
+
+.konstruktion-bild img {
+  position: absolute;
+  inset: 3svh 0 7svh;
+  width: 100%;
+  height: calc(100% - 10svh);
+  object-fit: contain;
+}
+
+.bild-cad {
+  clip-path: inset(0 calc(100% - var(--cad)) 0 0);
+}
+
+.bild-zeichnung {
+  clip-path: inset(0 calc(100% - var(--zeichnung)) 0 0);
+}
+
+.grenze {
+  position: absolute;
+  top: 2.4svh;
+  bottom: 6.4svh;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--blau);
+  opacity: 0;
+}
+
+.grenze-zeichnung {
+  left: var(--zeichnung);
+}
+
+.grenze-cad {
+  left: var(--cad);
+}
+
+.stufenname {
+  position: absolute;
+  bottom: 2.7svh;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 560;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.name-zeichnung {
+  left: calc(var(--zeichnung) / 2);
+}
+
+.name-cad {
+  left: calc((var(--zeichnung) + var(--cad)) / 2);
+}
+
+.name-maschine {
+  left: calc((var(--cad) + 100%) / 2);
+}
+
+/* ---------- Sondermaschinenbau: Werkfotos ---------- */
+.werk {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 1.7vw, 32px);
+  row-gap: clamp(48px, 9vh, 120px);
+  padding: var(--luft) 0 0;
+}
+
+.werk .werk-greifer {
+  grid-column: 1/8;
+}
+
+.werk-greifer .tiefenfoto {
+  aspect-ratio: 1.16;
+}
+
+.werk-greifer figcaption {
+  padding-left: var(--rand);
+}
+
+.werk .werk-gestell {
+  grid-column: 8/13;
+  align-self: end;
+  padding-right: var(--rand);
+}
+
+.werk-gestell .tiefenfoto {
+  aspect-ratio: 1.12;
+}
+
+.aussage {
+  grid-column: 1/8;
+  padding-left: var(--rand);
+  align-self: center;
+  font-size: clamp(24px, 2.55vw, 46px);
+  line-height: 1.24;
+  letter-spacing: -0.018em;
+  font-stretch: 106%;
+  font-weight: 480;
+}
+
+.werk .werk-modell {
+  grid-column: 9/13;
+  padding-right: var(--rand);
+}
+
+.werk-modell img {
+  width: 100%;
+  border: 1px solid var(--linie);
+}
+
+.werk .werk-zelle {
+  grid-column: 1/-1;
+}
+
+.werk-zelle .tiefenfoto {
+  height: min(94svh, 60vw);
+}
+
+.werk-zelle figcaption {
+  padding-left: var(--rand);
+}
+
+/* ---------- Produkte auf Lager: Etikettenspender ---------- */
+.produkt {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 3.4vw, 70px);
+  align-items: center;
+  padding: calc(var(--kopf) + 3.4svh) var(--rand) clamp(40px, 7vh, 90px);
+  min-height: 100svh;
+}
+
+.produkt-ansicht {
+  margin: 0 -1.6vw 0 calc(-1 * var(--rand));
+  max-width: calc((100svh - 180px) * 1.154);
+  width: 100%;
+  justify-self: center;
+  align-self: start;
+}
+
+.drehansicht {
+  position: relative;
+  aspect-ratio: 1500/1300;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drehansicht:active {
+  cursor: grabbing;
+}
+
+.drehansicht img,
+.drehansicht canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.drehansicht svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.drehansicht svg g {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.drehansicht svg g.an {
+  opacity: 1;
+}
+
+.drehansicht svg path {
+  fill: none;
+  stroke: var(--blau);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drehansicht svg text {
+  font-size: 27px;
+  font-weight: 600;
+  fill: var(--blau);
+  stroke: #fff;
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  text-anchor: middle;
+  font-feature-settings: "tnum";
+}
+
+.drehansicht-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  padding: 0 1.6vw 0 var(--rand);
+  font-size: 16px;
+  color: var(--grau);
+}
+
+.drehansicht-leiste .textlink {
+  color: var(--tinte);
+}
+
+.produkt-text .daten div[data-mass] {
+  transition: background 0.2s;
+}
+
+@media (hover: hover) {
+  .produkt-text .daten div[data-mass]:hover dt,
+  .produkt-text .daten div[data-mass]:hover dd {
+    color: var(--blau);
+  }
+}
+
+.produkt-text h1 {
+  font-size: clamp(38px, min(4.7vw, 9svh), 92px);
+  margin-bottom: 0.36em;
+}
+
+.produkt-text .daten {
+  margin: 1.6em 0 1.8em;
+}
+
+.versand {
+  padding: clamp(40px, 8vh, 100px) var(--rand) var(--luft);
+  align-items: center;
+  row-gap: 30px;
+}
+
+.versand figure {
+  grid-column: 1/6;
+}
+
+.versand img {
+  width: 100%;
+  aspect-ratio: 1.05;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.versand > div {
+  grid-column: 7/13;
+}
+
+.versand h2 {
+  margin-bottom: 0.42em;
+}
+
+.notiz {
+  margin-top: 1.6em;
+  color: var(--grau);
+  font-size: 0.88em;
+}
+
+/* ---------- Über uns ---------- */
+.firma {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 1.7vw, 32px);
+  padding: clamp(20px, 4vh, 60px) var(--rand) var(--luft);
+}
+
+.firma-portrait {
+  grid-column: 1/5;
+}
+
+.firma-portrait img {
+  width: 100%;
+  max-width: 440px;
+}
+
+.firma-portrait figcaption {
+  color: var(--tinte);
+  font-size: 1em;
+}
+
+.firma-portrait strong {
+  font-weight: 560;
+}
+
+.firma-text {
+  grid-column: 6/13;
+}
+
+.firma-text h2 {
+  font-size: clamp(26px, 2.3vw, 42px);
+  margin-bottom: 0.6em;
+}
+
+.firma-text h2:not(:first-child) {
+  margin-top: 1.9em;
+  border-top: 1px solid var(--linie);
+  padding-top: 1.25em;
+}
+
+.firma-text p {
+  max-width: 37em;
+}
+
+.firma-text p + p {
+  margin-top: 0.9em;
+}
+
+/* ---------- Kontakt ---------- */
+.kontakt {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  column-gap: clamp(36px, 8vw, 160px);
+  padding: calc(var(--kopf) + clamp(44px, 8vh, 100px)) var(--rand) var(--luft);
+}
+
+.kontakt h1 {
+  font-size: clamp(34px, 4.5vw, 92px);
+  margin-bottom: 0.72em;
+  max-width: 9.4em;
+}
+
+.anliegen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.anliegen legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  color: var(--grau);
+}
+
+.anliegen label {
+  position: relative;
+}
+
+.anliegen input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.anliegen span {
+  display: block;
+  border: 1px solid #a9bccb;
+  border-radius: 2px;
+  padding: 0.62em 1.05em 0.58em;
+  line-height: 1.2;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.anliegen input:hover + span {
+  border-color: var(--tinte);
+}
+
+.anliegen input:checked + span {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: #fff;
+}
+
+.anliegen input:focus-visible + span {
+  outline: 2px solid var(--blau);
+  outline-offset: 3px;
+}
+
+.feld-paar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(16px, 2vw, 36px);
+}
+
+.feld {
+  margin-bottom: 24px;
+}
+
+.feld label {
+  display: block;
+  color: var(--grau);
+  font-size: 0.9em;
+}
+
+.feld input,
+.feld textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid var(--tinte);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.42em 0 0.5em;
+  outline: 0;
+}
+
+.feld textarea {
+  resize: vertical;
+  min-height: 5.4em;
+  line-height: 1.5;
+}
+
+.feld input:focus,
+.feld textarea:focus {
+  border-color: var(--blau);
+  box-shadow: 0 1.5px 0 var(--blau);
+}
+
+.fehler {
+  color: #b3161f;
+  font-weight: 560;
+}
+
+.fehler:not(:empty) {
+  margin-bottom: 16px;
+}
+
+.absenden {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+.absenden span {
+  flex: 1 1 16em;
+  color: var(--grau);
+  font-size: 0.86em;
+  line-height: 1.45;
+  max-width: 25em;
+}
+
+.kontakt-daten {
+  align-self: start;
+  padding-top: 0.6em;
+}
+
+.kontakt-telefon {
+  font-size: clamp(25px, 2.15vw, 40px);
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.95em;
+  white-space: nowrap;
+}
+
+.kontakt-telefon a,
+.kontakt-daten dd a {
+  text-decoration: none;
+}
+
+.kontakt-telefon a:hover,
+.kontakt-daten dd a:hover {
+  color: var(--blau);
+}
+
+.kontakt-daten dl {
+  border-top: 1px solid var(--tinte);
+  margin-bottom: 1.5em;
+}
+
+.kontakt-daten dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.6em) minmax(0, 1fr);
+  gap: 14px;
+  padding: 0.72em 0 0.68em;
+  border-bottom: 1px solid var(--linie);
+  line-height: 1.42;
+}
+
+.kontakt-daten dt {
+  color: var(--grau);
+}
+
+.kontakt-karte {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 34px;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+/* ---------- Aufruf und Fußzeile ---------- */
+.aufruf {
+  background: var(--eis);
+  padding: clamp(60px, 11vh, 130px) var(--rand);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px 60px;
+}
+
+.fuss {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.fuss-in {
+  display: grid;
+  grid-template-columns: 3.2fr 2.6fr 2.9fr 2fr 1.3fr;
+  gap: 36px clamp(20px, 2.6vw, 48px);
+  padding: clamp(44px, 8vh, 90px) var(--rand) 28px;
+}
+
+.fuss-marke img {
+  width: 190px;
+  margin-bottom: 16px;
+}
+
+.fuss-marke p {
+  max-width: 21em;
+  color: var(--grau);
+}
+
+.fuss a {
+  text-decoration: none;
+}
+
+.fuss a:hover {
+  color: var(--blau);
+}
+
+.fuss nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.copy {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--linie);
+  padding-top: 18px;
+  color: var(--grau);
+  font-size: 14.5px;
+}
+
+/* ---------- Impressum, Datenschutz, AGB ---------- */
+.recht {
+  padding: calc(var(--kopf) + clamp(44px, 8vh, 100px)) var(--rand) var(--luft);
+  max-width: calc(47rem + 2 * var(--rand));
+  overflow-wrap: anywhere;
+}
+
+.recht h1 {
+  font-size: clamp(36px, 4.7vw, 80px);
+  margin-bottom: 0.7em;
+  overflow-wrap: normal;
+}
+
+.recht h2 {
+  font-size: clamp(23px, 1.8vw, 30px);
+  line-height: 1.2;
+  margin: 2em 0 0.6em;
+}
+
+.recht h3 {
+  font-size: 1.08em;
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-wrap: wrap;
+  margin: 1.6em 0 0.4em;
+}
+
+.recht h4 {
+  font-size: 1em;
+  font-weight: 560;
+  color: var(--grau);
+  line-height: 1.4;
+  margin: 1.3em 0 0.25em;
+}
+
+.recht p + p,
+.recht li + li {
+  margin-top: 0.8em;
+}
+
+.recht ul {
+  list-style: disc;
+  padding-left: 1.2em;
+}
+
+.recht .absaetze {
+  list-style: none;
+  counter-reset: absatz;
+}
+
+.recht .absaetze > li {
+  counter-increment: absatz;
+  position: relative;
+  padding-left: 2.7em;
+}
+
+.recht .absaetze > li::before {
+  content: "(" counter(absatz) ")";
+  position: absolute;
+  left: 0;
+  font-feature-settings: "tnum";
+}
+
+.recht .buchstaben {
+  list-style: none;
+  counter-reset: buchstabe;
+  margin-top: 0.7em;
+}
+
+.recht .buchstaben > li {
+  counter-increment: buchstabe;
+  position: relative;
+  padding-left: 2.4em;
+}
+
+.recht .buchstaben > li::before {
+  content: "(" counter(buchstabe, lower-alpha) ")";
+  position: absolute;
+  left: 0;
+}
+
+/* ---------- Seitenwechsel ---------- */
+
+/* Welche Bilder dabei wandern, steht als data-uebergang im HTML. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.kopf {
+  view-transition-name: kopf;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.34s;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.1, 1);
+}
+
+::view-transition-group(kopf) {
+  z-index: 10;
+}
+
+::view-transition-old(kopf) {
+  display: none;
+}
+
+::view-transition-new(kopf) {
+  animation: none;
+}
+
+::view-transition-group(etikettieranlage),
+::view-transition-group(edelstahlmaschine),
+::view-transition-group(etikettenspender) {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Schmale Fenster ---------- */
+
+@media (max-width: 1280px) {
+  .kopf-tel {
+    display: none;
+  }
+
+  .kontakt {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4.6fr);
+    column-gap: 5vw;
+  }
+}
+
+/* Tablet: Menü statt Navigation, eine Spalte */
+@media (max-width: 1040px) {
+  :root {
+    --kopf: 72px;
+  }
+
+  .nav,
+  .kopf .knopf {
+    display: none;
+  }
+
+  .menue-knopf {
+    display: block;
+  }
+
+  .logo img,
+  .kopf.kompakt .logo img {
+    width: 140px;
+  }
+
+  .fuss-in {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fuss-marke {
+    grid-column: 1/-1;
+  }
+
+  .abschnitt-kopf h2,
+  .abschnitt-kopf .lead,
+  .seitenkopf h1,
+  .seitenkopf > div,
+  .seitenkopf .zitat {
+    grid-column: 1/-1;
+  }
+
+  .kontakt,
+  .lagerteil,
+  .produkt,
+  .vertrieb {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+  }
+
+  .produkt {
+    min-height: 0;
+  }
+
+  .produkt-ansicht {
+    margin: 0;
+    max-width: 760px;
+  }
+
+  .drehansicht-leiste {
+    padding: 4px 0 0;
+  }
+
+  .vertrieb {
+    padding: 0;
+  }
+
+  .vertrieb > div {
+    padding: 0 var(--rand) var(--luft);
+  }
+
+  .flaschen-text,
+  .flaschen-video {
+    grid-column: 1/-1;
+  }
+
+  .flaschen-video {
+    max-width: 420px;
+    margin-top: 40px;
+  }
+
+  .wir-bild,
+  .firma-portrait {
+    grid-column: 1/-1;
+    margin-bottom: 34px;
+  }
+
+  .wir-bild img,
+  .firma-portrait img {
+    max-width: 300px;
+  }
+
+  .wir-text,
+  .firma-text {
+    grid-column: 1/-1;
+  }
+
+  .werk .werk-greifer,
+  .werk .werk-gestell,
+  .werk .werk-modell,
+  .aussage {
+    grid-column: 1/-1;
+    padding: 0 var(--rand);
+  }
+
+  .werk-greifer figcaption {
+    padding-left: 0;
+  }
+
+  .versand figure,
+  .versand > div {
+    grid-column: 1/-1;
+  }
+}
+
+/* 3D-Film in schmalen Fenstern: Text oben, Bild unten */
+@media (max-width: 1100px), (max-aspect-ratio: 5/4) {
+  .buehne canvas {
+    top: auto;
+    height: 64svh;
+    bottom: 58px;
+  }
+
+  .buehne::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(64svh + 58px - 48px);
+    height: 49px;
+    background: linear-gradient(#fff, rgba(255, 255, 255, 0));
+    pointer-events: none;
+  }
+
+  .film-texte {
+    top: calc(var(--kopf) + 20px);
+    right: var(--rand);
+    width: auto;
+    max-width: 40em;
+  }
+
+  .film-hinweis {
+    bottom: 64px;
+  }
+}
+
+/* Hochformat */
+@media (max-aspect-ratio: 1/1) {
+  h1,
+  .kontakt h1,
+  .produkt-text h1,
+  .recht h1 {
+    font-size: clamp(30px, 9.4vw, 84px);
+  }
+
+  .titelbild h1 {
+    font-size: min(8.5vw, 64px);
+    top: calc(var(--kopf) + 26px);
+    font-stretch: 106%;
+  }
+
+  .titelbild-text {
+    top: calc(var(--kopf) + 26px + 3 * min(8.5vw, 64px) + 22px);
+    bottom: auto;
+    right: var(--rand);
+    width: auto;
+  }
+
+  .titelbild-text .lead {
+    margin-bottom: 0.9em;
+  }
+
+  .titelbild-foto {
+    height: auto;
+    width: min(150vw, 96svh);
+    right: auto;
+    left: -7vw;
+    bottom: 5svh;
+  }
+
+  .bereiche {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--luft);
+    background: none;
+  }
+
+  .bereich {
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bereich img,
+  .bereich:last-child img {
+    height: auto;
+    max-height: 74svh;
+    margin-bottom: 0;
+  }
+
+  .foto-paar {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+
+  .foto-breit .tiefenfoto,
+  .werk-zelle .tiefenfoto {
+    height: min(78svh, 96vw);
+  }
+
+  .rundgang-band li {
+    grid-template-columns: min(82vw, 560px);
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 10px;
+    padding-bottom: 7svh;
+    margin-right: 8vw;
+  }
+
+  .rundgang-band li > div {
+    padding-top: calc(var(--kopf) + 3.4svh);
+  }
+
+  .rundgang-band h2 {
+    font-size: clamp(28px, 7.2vw, 42px);
+  }
+
+  .rundgang-band img {
+    align-self: end;
+    justify-self: center;
+    height: auto;
+    max-width: 100%;
+    max-height: min(calc(var(--hoehe) * 62svh), 100%);
+  }
+
+  .rundgang {
+    margin-top: -6svh;
+  }
+
+  .konstruktion-buehne {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 6px;
+  }
+
+  .konstruktion-text {
+    align-self: start;
+    padding: 14px 0 0;
+  }
+
+  .konstruktion-text h1 {
+    font-size: clamp(30px, min(9.4vw, 5.4svh), 60px);
+    margin-bottom: 0.32em;
+  }
+
+  .konstruktion-text .lead {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .konstruktion-text .lead + p {
+    display: none;
+  }
+
+  .konstruktion-bild {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .konstruktion-bild img {
+    inset: 1svh 0 5svh;
+    height: calc(100% - 6svh);
+  }
+
+  .grenze {
+    top: 0.6svh;
+    bottom: 3.6svh;
+  }
+}
+
+/* Handy */
+@media (max-width: 640px) {
+  .knopf {
+    font-size: 16.5px;
+  }
+
+  .bereich-text h2 {
+    font-size: 8.2vw;
+  }
+
+  .film-schritte {
+    font-size: 12.5px;
+    gap: 6px;
+  }
+
+  .film-schritte button {
+    padding: 11px 0 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .buehne canvas {
+    bottom: 50px;
+    height: 60svh;
+  }
+
+  .buehne::after {
+    bottom: calc(60svh + 50px - 48px);
+  }
+
+  .film-hinweis {
+    bottom: 54px;
+    right: 12px;
+    font-size: 12px;
+  }
+
+  .film-abschnitt p {
+    margin-top: 0.6em;
+    line-height: 1.45;
+  }
+
+  .video-schritte {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feld-paar {
+    grid-template-columns: 1fr;
+  }
+
+  .daten div {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .fuss-in {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .kontakt-daten dl div {
+    grid-template-columns: 7.4em 1fr;
+  }
+
+  .aufruf {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (max-width: 380px) {
+  .zusammen {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Handy im Querformat und sehr flache Fenster */
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .titelbild {
+    min-height: 0;
+  }
+
+  .titelbild h1 {
+    top: calc(var(--kopf) + 8px);
+  }
+
+  .titelbild-text {
+    bottom: 14px;
+  }
+
+  .titelbild-text .lead {
+    display: none;
+  }
+
+  .buehne canvas {
+    top: 0;
+    bottom: auto;
+    height: 100%;
+  }
+
+  .buehne::after {
+    display: none;
+  }
+
+  .film-hinweis {
+    display: none;
+  }
+
+  .film-texte {
+    top: 80px;
+    right: auto;
+    width: 27vw;
+    max-width: none;
+  }
+
+  .film-abschnitt p {
+    font-size: 14.5px;
+    line-height: 1.4;
+    margin-top: 0.5em;
+  }
+
+  .film-abschnitt h2,
+  .film-abschnitt h3 {
+    font-size: 24px;
+  }
+
+  .produkt-ansicht {
+    max-width: calc((100svh - 90px) * 1.154);
+  }
+
+  .konstruktion-buehne {
+    min-height: 0;
+    padding-top: 66px;
+  }
+
+  .konstruktion-text {
+    padding-bottom: 0;
+  }
+
+  .konstruktion-text h1 {
+    font-size: 30px;
+    margin-bottom: 0.4em;
+  }
+
+  .konstruktion-text .lead {
+    font-size: 15.5px;
+    line-height: 1.4;
+  }
+
+  .konstruktion-text .lead + p {
+    display: none;
+  }
+
+  .konstruktion-bild {
+    height: calc(100svh - 66px);
+  }
+
+  .stufenname {
+    font-size: 12px;
+  }
+
+  .film-schritte {
+    font-size: 13px;
+  }
+
+  .film-schritte button {
+    padding: 8px 0 9px;
+  }
+
+  .rundgang-band li > div {
+    padding-top: 84px;
+  }
+
+  .rundgang-band h2 {
+    font-size: 26px;
+  }
+
+  .rundgang-band p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- Besucher wünscht wenig Bewegung ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- Browser ohne JavaScript ---------- */
+
+/* Das Skript uebergang.js setzt die Klasse js. Fehlt sie, steht alles ruhig untereinander. */
+html:not(.js) :is(.film, .buehne, .rundgang, .rundgang-buehne, .konstruktion) {
+  position: static;
+  height: auto;
+}
+
+html:not(.js) .buehne::after,
+html:not(.js) :is(.buehne canvas, .film-schritte, .drehansicht-leiste, .video-knopf, .menue-knopf) {
+  display: none;
+}
+
+html:not(.js) .buehne {
+  padding: var(--luft) var(--rand) 0;
+}
+
+html:not(.js) :is(.film-texte, .film-abschnitt, .film-hinweis) {
+  position: static;
+  width: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+html:not(.js) .buehne img {
+  margin-bottom: 2em;
+}
+
+html:not(.js) .film-abschnitt {
+  margin-bottom: 2em;
+}
+
+html:not(.js) .rundgang {
+  margin-top: 0;
+}
+
+html:not(.js) .rundgang-buehne {
+  height: 100vh;
+  height: 100svh;
+  overflow-x: auto;
+}
+
+html:not(.js) .konstruktion-buehne {
+  position: relative;
+}

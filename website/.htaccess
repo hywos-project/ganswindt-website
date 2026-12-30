@@ -1,0 +1,69 @@
+# Einstellungen für Apache-Webserver, zum Beispiel bei IONOS, Strato oder ALL-INKL.
+# Der Dateiname beginnt mit einem Punkt. Viele Programme blenden solche Dateien aus.
+# Bitte trotzdem mit hochladen, die Website läuft notfalls aber auch ohne sie.
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+
+# ---------- Alte Adressen führen zur passenden neuen Seite ----------
+
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/etikettenspender-124-l-vertikal-horizontal/?$ /produkte-auf-lager/
+  RedirectMatch 301 ^/sitemap/?$ /
+  RedirectMatch 301 ^/wp-content/uploads/2021/11/Allgemeine-Geschaeftsbedingungen-Ganswindt-Etikettiersysteme-GmbH\.pdf$ /assets/dokumente/AGB-Ganswindt-Etikettiersysteme.pdf
+</IfModule>
+
+
+# ---------- Immer https:// und www ----------
+# Erst einschalten, wenn die Domain auf diesen Ordner zeigt und das SSL-Zertifikat aktiv ist.
+# Dazu bei den fünf Zeilen mit # die Raute am Anfang entfernen.
+
+<IfModule mod_rewrite.c>
+  # RewriteEngine On
+  # RewriteCond %{HTTPS} !=on [OR]
+  # RewriteCond %{HTTP_HOST} !^www\. [NC]
+  # RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  # RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+
+# ---------- Dateitypen ----------
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType video/mp4 .mp4
+  AddType text/vcard .vcf
+  AddCharset utf-8 .css .js .svg .vcf .xml
+</IfModule>
+
+
+# ---------- Schneller beim zweiten Besuch ----------
+# Bilder, Film und Schrift 30 Tage behalten, Gestaltung und Skripte einen Tag, Seiten immer neu prüfen.
+# Wird ein Bild ausgetauscht, bekommt es am besten einen neuen Dateinamen.
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml image/svg+xml
+</IfModule>
+
+
+# ---------- Sicherheit ----------
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

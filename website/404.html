@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+  <!-- Gestaltung und Umsetzung: HYWOS, Abbas Mohammadi, https://www.hywos.com -->
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Seite nicht gefunden | Ganswindt</title>
+    <meta name="robots" content="noindex">
+
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/assets/schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/stil.css">
+
+    <!-- Seite erst zeigen, wenn sie bis zur Fußzeile da ist, und Seiten beim Zeigen auf einen Link vorladen -->
+    <script type="speculationrules">
+      { "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
+
+    <script src="/assets/js/uebergang.js"></script>
+    <script src="/assets/js/grundlage.js" defer></script>
+    <script src="/assets/js/kopf.js" defer></script>
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+    <!-- Kopfzeile und Menü, auf allen Seiten gleich -->
+    <header class="kopf" id="kopf">
+      <div class="kopf-in">
+        <a class="logo" href="/" aria-label="Ganswindt Etikettiersysteme, zur Startseite">
+          <img src="/assets/bilder/ganswindt-logo.webp" width="760" height="280" alt="Ganswindt GmbH">
+        </a>
+        <nav class="nav" aria-label="Hauptmenü">
+          <a href="/etikettiersysteme/">Etikettiersysteme</a>
+          <a href="/sondermaschinenbau/">Sondermaschinenbau</a>
+          <a href="/produkte-auf-lager/">Produkte auf Lager</a>
+          <a href="/ueber-uns/">Über uns</a>
+        </nav>
+        <a class="kopf-tel" href="tel:+4948928903291">+49 4892 890 3291</a>
+        <a class="knopf klein" href="/kontakt/">Kontakt</a>
+        <button class="menue-knopf" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+      </div>
+    </header>
+    <div class="menue" id="menue" hidden>
+      <nav aria-label="Menü">
+        <a href="/">Start</a>
+        <a href="/etikettiersysteme/">Etikettiersysteme</a>
+        <a href="/sondermaschinenbau/">Sondermaschinenbau</a>
+        <a href="/produkte-auf-lager/">Produkte auf Lager</a>
+        <a href="/ueber-uns/">Über uns</a>
+        <a href="/kontakt/">Kontakt</a>
+      </nav>
+      <p>
+        <a href="tel:+4948928903291">+49 4892 890 3291</a><br>
+        <a href="mailto:s.radtke@ganswindt-maschinenbau.de">s.radtke@ganswindt-maschinenbau.de</a>
+      </p>
+    </div>
+
+    <main id="inhalt" tabindex="-1">
+      <div class="recht">
+        <h1>Diese Seite gibt es nicht mehr</h1>
+        <p class="lead">Vielleicht hat sich die Adresse geändert. Hier geht es weiter:</p>
+        <ul>
+          <li><a href="/">Startseite</a></li>
+          <li><a href="/etikettiersysteme/">Etikettiersysteme</a></li>
+          <li><a href="/sondermaschinenbau/">Sondermaschinenbau</a></li>
+          <li><a href="/produkte-auf-lager/">Produkte auf Lager</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- Fußzeile, auf allen Seiten gleich -->
+    <footer class="fuss" id="fuss">
+      <div class="fuss-in">
+        <div class="fuss-marke">
+          <img src="/assets/bilder/ganswindt-logo.webp" width="760" height="280" alt="Ganswindt GmbH">
+          <p>Vertrieb, Service und Ersatzteildienst für ETIPACK Etikettiersysteme, Avery Drucksysteme und cab Drucksysteme</p>
+        </div>
+        <p>Ganswindt Etikettiersysteme GmbH<br>Schulweg 8<br>25560 Hadenfeld<br>Deutschland</p>
+        <p>
+          <a href="tel:+4948928903291">+49 4892 890 3291</a><br>
+          <a href="mailto:s.radtke@ganswindt-maschinenbau.de">s.radtke@<wbr><span class="zusammen">ganswindt-maschinenbau.de</span></a>
+        </p>
+        <nav aria-label="Seiten">
+          <a href="/etikettiersysteme/">Etikettiersysteme</a>
+          <a href="/sondermaschinenbau/">Sondermaschinenbau</a>
+          <a href="/produkte-auf-lager/">Produkte auf Lager</a>
+          <a href="/ueber-uns/">Über uns</a>
+          <a href="/kontakt/">Kontakt</a>
+        </nav>
+        <nav aria-label="Rechtliches">
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutz/">Datenschutz</a>
+          <a href="/agb/">AGB</a>
+        </nav>
+        <p class="copy">© Ganswindt Etikettiersysteme GmbH. Alle Rechte vorbehalten.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Radtke;Sebastian;;;
+FN:Sebastian Radtke
+ORG:Ganswindt Etikettiersysteme GmbH
+TITLE:Geschäftsführer
+TEL;TYPE=WORK,VOICE:+4948928903291
+TEL;TYPE=CELL:+491704616383
+EMAIL;TYPE=WORK:s.radtke@ganswindt-maschinenbau.de
+ADR;TYPE=WORK:;;Schulweg 8;Hadenfeld;;25560;Deutschland
+URL:https://www.ganswindt-etikettiersysteme.de
+END:VCARD

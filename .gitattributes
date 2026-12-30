@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# vCard verlangt Windows-Zeilenenden, deshalb unverändert lassen
+*.vcf -text
+
+*.webp binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.mp4 binary
+*.pdf binary
+*.woff2 binary

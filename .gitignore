@@ -1,0 +1,8 @@
+# Dateien, die Betriebssysteme und Editoren anlegen
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
+*~
