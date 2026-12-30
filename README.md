@@ -2,7 +2,7 @@
 
 # Die neue Website von Ganswindt Etikettiersysteme
 
-Neun Seiten mit echten Fotos, einem 3D-Film zum Durchscrollen und einem Etikettenspender zum Drehen. Alles, was auf den Server gehört, liegt im Ordner [`website`](website). Sie müssen nichts installieren und nichts umwandeln.
+Echte Fotos, ein 3D-Film zum Durchscrollen und ein Produktbereich mit 16 Geräten und Zubehörteilen. Alles, was auf den Server gehört, liegt im Ordner [`website`](website). Sie müssen nichts installieren und nichts umwandeln.
 
 Online ist sie unter **[www.ganswindt-etikettiersysteme.de](https://www.ganswindt-etikettiersysteme.de)**.
 
@@ -51,7 +51,7 @@ Hängt die Domain noch an einer Anwendung, die IONOS verwaltet, muss diese Verbi
 
 - [ ] Jede Seite einmal öffnen, am Rechner und am Handy.
 - [ ] Unter „Kontakt“ eine Anfrage ausfüllen. Das E-Mail-Programm muss sich mit der fertigen Nachricht öffnen.
-- [ ] Die alte Adresse `/etikettenspender-124-l-vertikal-horizontal/` aufrufen. Sie muss zu „Produkte auf Lager“ führen.
+- [ ] Die alte Adresse `/etikettenspender-124-l-vertikal-horizontal/` aufrufen. Sie muss zum „Etikettenspender 124 L“ führen, `/produkte-auf-lager/` zu „Produkte“.
 - [ ] `http://ganswindt-etikettiersysteme.de` aufrufen. Die Adresse muss auf `https://www.ganswindt-etikettiersysteme.de` umspringen. Dafür sorgt `.htaccess`.
 - [ ] `sitemap.xml` in der Google Search Console eintragen, damit Google die neuen Seiten schnell findet.
 
@@ -79,19 +79,22 @@ Diese Punkte kann nur die Firma selbst freigeben.
 | **AGB** | Unverändert übernommen, Stand 17.02.2021. |
 | **Kurze Texte** | Die Texte im 3D-Film und im Rundgang sowie die Bildunterschriften sind neu geschrieben. Bitte fachlich prüfen. |
 | **3D-Modell** | Es ist vereinfacht und nach Fotos gezeichnet, nicht nach Konstruktionsdaten. Auf der Website steht das dabei. |
+| **Produktbilder** | Eigene, vereinfachte 3D-Darstellungen, keine Fotos der Hersteller. Wer Herstellerfotos einsetzen möchte, braucht deren Erlaubnis. |
+| **Produktdaten** | Aus den Unterlagen der Hersteller, Stand 30.12.2026. Preise stehen bewusst nicht auf der Website. |
 
 Impressum, Datenschutz und AGB bitte vor dem Start rechtlich prüfen lassen.
 
 ## Die Seiten
 
-<img src=".github/bilder/seiten.webp" width="100%" alt="Etikettiersysteme, Sondermaschinenbau, Produkte auf Lager und drei Ansichten auf dem Handy">
+<img src=".github/bilder/seiten.webp" width="100%" alt="Etikettiersysteme, Sondermaschinenbau, Produkte und drei Ansichten auf dem Handy">
 
 | Seite | Was dort zu sehen ist |
 |---|---|
 | **Start** | Das Titelfoto hat Tiefe und folgt der Maus. Beim Scrollen fährt die Kamera durch eine Etikettierstation. |
 | **Etikettiersysteme** | Ein seitlicher Rundgang vom Handetikettierer bis zur kompletten Anlage, dazu das Video der Flaschenanlage in vier Abschnitten. |
 | **Sondermaschinenbau** | Eine Maschine als Zeichnung, CAD-Modell und fertiges Gerät in einem Bild. Die Grenzen folgen dem Scrollen und der Maus. |
-| **Produkte auf Lager** | Der Etikettenspender 124 L zum Drehen, auf Wunsch mit Maßen direkt am Gerät. |
+| **Produkte** | Alle Geräte auf einem Gruppenbild zum Anklicken, darunter 16 Produkte in vier Gruppen. Bei jedem steht „Preis auf Anfrage“ mit der Telefonnummer. |
+| **16 Produktseiten** | Bilder, Beschreibung, technische Daten und passende Produkte. „Preis anfragen“ öffnet das Formular mit fertiger Nachricht. Der Etikettenspender 124 L lässt sich drehen und zeigt auf Wunsch seine Maße. |
 | **Über uns, Kontakt** | Ansprechpartner, Anfrage per E-Mail, Kontaktdaten als QR-Code und als Datei fürs Handy. |
 | **Impressum, Datenschutz, AGB** | Die AGB gibt es auch als PDF. |
 
@@ -104,13 +107,17 @@ Jede Seite ist eine lesbare HTML-Datei. Ein Texteditor genügt, zum Beispiel Vis
 | einen Text ändern | `index.html` im Ordner der Seite, zum Beispiel `website/ueber-uns/index.html` |
 | Telefon, E-Mail oder Adresse ändern | Kopf- und Fußzeile stehen in jeder Seite. Am besten „Suchen und Ersetzen“ im ganzen Ordner `website`. Dazu gehören auch `assets/js/kontakt.js` (Empfänger der Anfragen), `assets/dokumente/Ganswindt-Kontakt.vcf` und der QR-Code `assets/bilder/kontakt-qr.svg`. |
 | ein Foto austauschen | `website/assets/bilder/`. Große Fotos gibt es zweimal, zum Beispiel `fertigungshalle.webp` und `fertigungshalle-1000.webp` fürs Handy. Bei Fotos mit Tiefe im HTML auch `data-tiefe="…"` löschen, dann steht das neue Foto still. |
-| Farben oder Abstände ändern | ganz oben in `website/assets/css/stil.css` |
+| ein Produkt ändern | `website/produkte/<name>/index.html`. Name und kurzer Text stehen auch in `website/produkte/index.html` und auf den Produktseiten unter „Passt dazu“. |
+| ein Produkt ergänzen | Einen Ordner in `website/produkte/` kopieren und umbenennen, Texte und Bilder tauschen. Dann das Produkt in `website/produkte/index.html`, in `sitemap.xml` und mit seinem Namen in `assets/js/kontakt.js` eintragen. Die Anzahl der Produkte steht auf der Startseite und auf der Produktseite. |
+| Farben oder Abstände ändern | ganz oben in `website/assets/css/stil.css`. Danach in allen Seiten die Zahl in `stil.css?v=2` um eins erhöhen, damit Besucher die Änderung sofort sehen. |
 | neue AGB einsetzen | Text in `website/agb/index.html`, PDF in `website/assets/dokumente/` |
 | eine andere Domain verwenden | `https://www.ganswindt-etikettiersysteme.de/` in allen HTML-Dateien, in `sitemap.xml`, `robots.txt` und `.htaccess` ersetzen |
 
 ## Wie die 3D-Bilder funktionieren
 
 **Film und Drehansicht.** Die Etikettierstation ist ein 3D-Modell, aus dem 54 Bilder für die Kamerafahrt und 23 Bilder für die Drehansicht entstanden sind. Für jede Stelle dazwischen berechnet der Browser ein eigenes Bild. Er nutzt dafür die Bewegungsdaten aus dem 3D-Programm. So läuft die Kamera weich, obwohl nur wenige Bilder geladen werden.
+
+**Produktbilder.** Alle Geräte sind im 3D-Programm gebaut, in einheitlichem Licht aufgenommen und stehen auf der Produktseite auf einem gemeinsamen Boden. Auch das Gruppenbild ist so entstanden, mit den Geräten im richtigen Größenverhältnis.
 
 **Fotos mit Tiefe.** Zu sieben Fotos gehört ein zweites Bild, das nur zeigt, was nah und was fern ist. Damit verschiebt der Browser den Vordergrund stärker als den Hintergrund.
 
@@ -128,14 +135,15 @@ website/
 ├── index.html               Startseite
 ├── etikettiersysteme/       je Seite ein Ordner mit index.html
 ├── sondermaschinenbau/
-├── produkte-auf-lager/
+├── produkte/                Übersicht, je Produkt ein Ordner
+├── produkte-auf-lager/      nur noch Weiterleitung zu produkte/
 ├── ueber-uns/
 ├── kontakt/
 ├── impressum/  datenschutz/  agb/
 ├── assets/
 │   ├── css/stil.css         Gestaltung
 │   ├── js/                  Funktionen, je Aufgabe eine Datei
-│   ├── bilder/              Fotos, Tiefenbilder in bilder/tiefe/
+│   ├── bilder/              Fotos, Tiefenbilder in tiefe/, Produktbilder in produkte/
 │   ├── film/                54 Bilder der Kamerafahrt in zwei Größen
 │   ├── drehansicht/         23 Ansichten des Etikettenspenders
 │   ├── video/               Flaschenanlage

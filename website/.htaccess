@@ -10,7 +10,8 @@ AddDefaultCharset utf-8
 # ---------- Alte Adressen führen zur passenden neuen Seite ----------
 
 <IfModule mod_alias.c>
-  RedirectMatch 301 ^/etikettenspender-124-l-vertikal-horizontal/?$ /produkte-auf-lager/
+  RedirectMatch 301 ^/etikettenspender-124-l-vertikal-horizontal/?$ /produkte/etikettenspender-124-l/
+  RedirectMatch 301 ^/produkte-auf-lager(/(index\.html)?)?$ /produkte/
   RedirectMatch 301 ^/wp-content/uploads/2021/11/Allgemeine-Geschaeftsbedingungen-Ganswindt-Etikettiersysteme-GmbH\.pdf$ /assets/dokumente/AGB-Ganswindt-Etikettiersysteme.pdf
 </IfModule>
 
@@ -47,6 +48,7 @@ AddDefaultCharset utf-8
 # ---------- Schneller beim zweiten Besuch ----------
 # Bilder, Film und Schrift 30 Tage behalten, Gestaltung und Skripte einen Tag, Seiten immer neu prüfen.
 # Wird ein Bild ausgetauscht, bekommt es am besten einen neuen Dateinamen.
+# Nach einer Änderung an stil.css die Zahl hinter stil.css?v= in allen Seiten erhöhen, dann sehen Besucher sie sofort.
 
 <IfModule mod_expires.c>
   ExpiresActive On
