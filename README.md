@@ -29,7 +29,7 @@ Der Film auf der Startseite zeigt in vier Schritten, wie das Etikett auf das Pro
 
 ### 1. Abwickeln: Dateien herunterladen
 
-Laden Sie unter [Releases](../../releases/latest) die Datei `ganswindt-website.zip` herunter und entpacken Sie sie. Darin liegt der Ordner `website`.
+Laden Sie das Repository [als ZIP-Datei](https://github.com/hywos-project/ganswindt-website/archive/refs/heads/main.zip) herunter und entpacken Sie es. Sie brauchen daraus nur den Ordner `website`.
 
 Ein Doppelklick auf `index.html` zeigt die Website schon auf Ihrem Rechner. Der 3D-Film läuft dort etwas gröber und die Fotos haben keine Tiefe, weil Browser das nur auf einem Server erlauben.
 
