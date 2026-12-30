@@ -69,7 +69,7 @@ In der Datenschutzerklärung steht IONOS als Anbieter. Bei einem Wechsel muss de
 
 Diese Punkte kann nur die Firma selbst freigeben.
 
-| | |
+| Thema | Stand |
 |---|---|
 | **Adresse** | Überall steht Schulweg 8, 25560 Hadenfeld, so wie bisher unter „Kontakt“ und im Impressum. Auf der alten Seite „Produkte auf Lager“ stand noch Holstenstr. 36, Schenefeld. Auch die AGB nennen Schenefeld. |
 | **Impressum** | Drei Stellen sind aktualisiert: § 5 DDG statt § 5 TMG, Postleitzahl des Versicherers 25560 statt 25660, und der Hinweis auf die EU-Streitschlichtung entfällt, weil es die Plattform nicht mehr gibt. |
