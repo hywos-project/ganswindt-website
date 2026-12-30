@@ -4,6 +4,8 @@
 
 Neun Seiten mit echten Fotos, einem 3D-Film zum Durchscrollen und einem Etikettenspender zum Drehen. Alles, was auf den Server gehört, liegt im Ordner [`website`](website). Sie müssen nichts installieren und nichts umwandeln.
 
+Online ist sie unter **[www.ganswindt-etikettiersysteme.de](https://www.ganswindt-etikettiersysteme.de)**.
+
 Gestaltet und gebaut von **Abbas Mohammadi, [HYWOS](https://www.hywos.com)**, für die Ganswindt Etikettiersysteme GmbH in Hadenfeld.
 
 <img src=".github/bilder/film.webp" width="100%" alt="Kamerafahrt durch die Etikettierstation: Abwickeln, Zuführen, Aufbringen, Weiterlaufen">
@@ -50,7 +52,7 @@ Hängt die Domain noch an einer Anwendung, die IONOS verwaltet, muss diese Verbi
 - [ ] Jede Seite einmal öffnen, am Rechner und am Handy.
 - [ ] Unter „Kontakt“ eine Anfrage ausfüllen. Das E-Mail-Programm muss sich mit der fertigen Nachricht öffnen.
 - [ ] Die alte Adresse `/etikettenspender-124-l-vertikal-horizontal/` aufrufen. Sie muss zu „Produkte auf Lager“ führen.
-- [ ] In `.htaccess` die Weiterleitung auf `https://www.` einschalten. Die Zeilen sind dort vorbereitet.
+- [ ] `http://ganswindt-etikettiersysteme.de` aufrufen. Die Adresse muss auf `https://www.ganswindt-etikettiersysteme.de` umspringen. Dafür sorgt `.htaccess`.
 - [ ] `sitemap.xml` in der Google Search Console eintragen, damit Google die neuen Seiten schnell findet.
 
 <details>
@@ -104,7 +106,7 @@ Jede Seite ist eine lesbare HTML-Datei. Ein Texteditor genügt, zum Beispiel Vis
 | ein Foto austauschen | `website/assets/bilder/`. Große Fotos gibt es zweimal, zum Beispiel `fertigungshalle.webp` und `fertigungshalle-1000.webp` fürs Handy. Bei Fotos mit Tiefe im HTML auch `data-tiefe="…"` löschen, dann steht das neue Foto still. |
 | Farben oder Abstände ändern | ganz oben in `website/assets/css/stil.css` |
 | neue AGB einsetzen | Text in `website/agb/index.html`, PDF in `website/assets/dokumente/` |
-| eine andere Domain verwenden | `https://www.ganswindt-etikettiersysteme.de/` in allen HTML-Dateien, in `sitemap.xml` und in `robots.txt` ersetzen |
+| eine andere Domain verwenden | `https://www.ganswindt-etikettiersysteme.de/` in allen HTML-Dateien, in `sitemap.xml`, `robots.txt` und `.htaccess` ersetzen |
 
 ## Wie die 3D-Bilder funktionieren
 

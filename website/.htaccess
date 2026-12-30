@@ -11,21 +11,24 @@ AddDefaultCharset utf-8
 
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/etikettenspender-124-l-vertikal-horizontal/?$ /produkte-auf-lager/
-  RedirectMatch 301 ^/sitemap/?$ /
   RedirectMatch 301 ^/wp-content/uploads/2021/11/Allgemeine-Geschaeftsbedingungen-Ganswindt-Etikettiersysteme-GmbH\.pdf$ /assets/dokumente/AGB-Ganswindt-Etikettiersysteme.pdf
 </IfModule>
 
 
 # ---------- Immer https:// und www ----------
-# Erst einschalten, wenn die Domain auf diesen Ordner zeigt und das SSL-Zertifikat aktiv ist.
-# Dazu bei den fünf Zeilen mit # die Raute am Anfang entfernen.
+# Gilt für www.ganswindt-etikettiersysteme.de. Bei einer anderen Domain die Adressen hier ändern.
 
 <IfModule mod_rewrite.c>
-  # RewriteEngine On
-  # RewriteCond %{HTTPS} !=on [OR]
-  # RewriteCond %{HTTP_HOST} !^www\. [NC]
-  # RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
-  # RewriteRule ^ https://www.%1%{REQUEST_URI} [R=301,L]
+  RewriteEngine On
+
+  # Die alte Seite „Sitemap“ führt zur Startseite. Die Datei sitemap.xml für Suchmaschinen bleibt erreichbar.
+  RewriteCond %{THE_REQUEST} \s/sitemap/?[?\s]
+  RewriteRule ^ https://www.ganswindt-etikettiersysteme.de/ [R=301,L]
+
+  # http:// und Adressen ohne www umleiten
+  RewriteCond %{SERVER_PORT} !=443 [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.ganswindt-etikettiersysteme.de%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 
@@ -56,7 +59,9 @@ AddDefaultCharset utf-8
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml image/svg+xml
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml image/svg+xml
+  </IfModule>
 </IfModule>
 
 
